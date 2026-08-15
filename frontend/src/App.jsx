@@ -11,11 +11,13 @@ import Contact from './pages/Contact';
 import Events from './pages/Events';
 import Accounts from './pages/Accounts';
 import Management from './pages/Management'; // Change to lowercase
+import ScrollToTop from './components/common/ScrollToTop';
 
 function App() {
   return (
     
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">

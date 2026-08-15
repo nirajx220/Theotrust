@@ -101,7 +101,7 @@ const Footer = () => {
             <h3 className="text-white font-semibold text-lg mb-4">Support Us</h3>
             <ul className="space-y-2">
               {supportLinks.map((link) => (
-                <li key={link.path}>
+                <li key={link.name}>
                   <Link
                     to={link.path}
                     className="hover:text-blue-400 transition-colors"
@@ -126,14 +126,14 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href="tel:+447976427791" className="text-sm hover:text-blue-400 transition-colors">
-                  +44 7976 427791
+                <a href="tel:+917307760329" className="text-sm hover:text-blue-400 transition-colors">
+                  +91 7307 760 329
                 </a>
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href="mailto:theotrust1998@gmail.com" className="text-sm hover:text-blue-400 transition-colors">
-                  theotrust1998@gmail.com
+                <a href="mailto:startupthings96@gmail.com" className="text-sm hover:text-blue-400 transition-colors">
+                  startupthings96@gmail.com
                 </a>
               </li>
               <li className="flex items-center space-x-3">

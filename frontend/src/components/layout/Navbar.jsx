@@ -6,6 +6,11 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
+  const handleNavClick = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    setMobileOpen(false);
+  };
+
   // Close mobile menu when route changes
   useEffect(() => {
     setMobileOpen(false);
@@ -16,7 +21,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group" onClick={handleNavClick}>
             <img 
               src="/theo-trust-logo.png" 
               alt="Theo Trust Logo" 
@@ -30,17 +35,18 @@ const Navbar = () => {
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className="text-gray-200 hover:text-white transition">Home</Link>
-            <Link to="/about" className="text-gray-200 hover:text-white transition">About TheoTrust</Link>
-            <Link to="/programs" className="text-gray-200 hover:text-white transition">Our Programs</Link>
-            <Link to="/events" className="text-gray-200 hover:text-white transition">Fundraising Events</Link>
-            <Link to="/accounts" className="text-gray-200 hover:text-white transition">Accounts</Link>
-            <Link to="/management" className="text-gray-200 hover:text-white transition">Management</Link>
-            <Link to="/contact" className="text-gray-200 hover:text-white transition">Contact</Link>
+            <Link to="/" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>Home</Link>
+            <Link to="/about" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>About TheoTrust</Link>
+            <Link to="/programs" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>Our Programs</Link>
+            <Link to="/events" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>Fundraising Events</Link>
+            <Link to="/accounts" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>Accounts</Link>
+            <Link to="/management" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>Management</Link>
+            <Link to="/contact" className="text-gray-200 hover:text-white transition" onClick={handleNavClick}>Contact</Link>
 
             <Link
               to="/donate"
               className="inline-flex items-center gap-2 bg-white text-gray-900 px-4 py-2 rounded-full font-semibold shadow-sm hover:opacity-95 transition"
+              onClick={handleNavClick}
             >
               <Users className="w-4 h-4" />
               Donate Now
@@ -62,18 +68,18 @@ const Navbar = () => {
         {mobileOpen && (
           <div className="md:hidden border-t border-gray-800 pb-4 mt-2">
             <div className="flex flex-col px-2 space-y-2">
-              <Link to="/" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>Home</Link>
-              <Link to="/about" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>About TheoTrust</Link>
-              <Link to="/programs" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>Our Programs</Link>
-              <Link to="/events" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>Fundraising Events</Link>
-              <Link to="/accounts" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>Accounts</Link>
-              <Link to="/management" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>Management</Link>
-              <Link to="/contact" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={() => setMobileOpen(false)}>Contact</Link>
+              <Link to="/" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>Home</Link>
+              <Link to="/about" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>About TheoTrust</Link>
+              <Link to="/programs" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>Our Programs</Link>
+              <Link to="/events" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>Fundraising Events</Link>
+              <Link to="/accounts" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>Accounts</Link>
+              <Link to="/management" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>Management</Link>
+              <Link to="/contact" className="block py-2 px-3 rounded hover:bg-gray-800" onClick={handleNavClick}>Contact</Link>
 
               <Link
                 to="/donate"
                 className="block mt-2 py-3 text-center bg-white text-gray-900 rounded-lg font-semibold"
-                onClick={() => setMobileOpen(false)}
+                onClick={handleNavClick}
               >
                 Donate Now
               </Link>

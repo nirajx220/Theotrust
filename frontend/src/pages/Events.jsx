@@ -1,273 +1,258 @@
-import React, { useState } from 'react';
-import { Heart, Users, Award, TrendingUp, Target, DollarSign, Calendar, ArrowRight, CheckCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import {
+  CalendarDays,
+  CheckCircle2,
+  ExternalLink,
+  HeartHandshake,
+  MapPinned,
+  Mountain,
+  Trophy,
+} from 'lucide-react';
+
+const donationUrl = 'https://jonathansoar.muchloved.com';
+
+const richardProgress = [
+  ['26/10/25', '13.3m'], ['02/11/25', '23.1m'], ['09/11/25', '34.2m'], ['16/11/25', '46.5m'],
+  ['23/11/25', '57.5m'], ['30/11/25', '67.8m'], ['07/12/25', '80.2m'], ['14/12/25', '91.9m'],
+  ['21/12/25', '105.1m'], ['28/12/25', '120.7m'], ['04/01/26', '135.6m'], ['11/01/26', '145.2m'],
+  ['18/01/26', '159.1m'], ['25/01/26', '167.3m'], ['01/02/26', '178.9m'], ['08/02/26', '189.3m'],
+  ['15/02/26', '201.1m'], ['22/02/26', '213.0m'], ['01/03/26', '223.3m'], ['08/03/26', '235.4m'],
+  ['15/03/26', '247.8m'], ['22/03/26', '260.6m'], ['29/03/26', '272.7m'], ['05/04/26', '282.1m'],
+  ['12/04/26', '291.8m'], ['19/04/26', '298.4m'], ['26/04/26', '307.6m'], ['03/05/26', 'Injury'],
+  ['10/05/26', '308.9m'], ['17/05/26', '313.7m'], ['24/05/26', '323.7m'], ['31/05/26', '333.4m'],
+  ['14/06/26', '341.5m'],
+];
+
+const jamesProgress = [
+  ['Sun 9th November', '10.4km', '90km'], ['Sun 16th November', '10.8km', '31.3km'],
+  ['Sun 23rd November', '10.1km', '23.7km'], ['Sun 30th November', '10.3km', '21.3km'],
+  ['Sun 4th January 2026', 'injured!', 'injured!'], ['Sun 11th January', '12.7km', '24.8km'],
+  ['Sun 18th January', '10.7km', '21.4km'], ['Sun 25th January', '11.1km', '20.5km'],
+  ['Sun 1st February', '12.2km', '27.3km'], ['Sun 8th February', '10.7km', '21.8km'],
+  ['Sun 15th February', '11.4km', '28.7km'], ['Sun 22nd February', 'poorly :((', 'poorly :(('],
+  ['Sun 1st March', '11.3km', '24.5km'], ['Sun 8th March', '11.8km', '56.14km'],
+  ['Sun 15th March', '12.4km', '21.7km'], ['Sun 22nd March', '10.5km', '28km'],
+  ['Sun 29th March', '11.4km', '27.2km'], ['Sun 5th April', '13.5km', '24.2km'],
+  ['Sun 12th April', '11.1km', '26.4km'], ['Sun 19th April', '10.7km', '23.1km'],
+  ['Sun 26th April', '11.4km', '26.8km'], ['Sun 3rd May', '14.6km', '24.6km'],
+];
+
+const ImageTile = ({ src, alt, className = '' }) => (
+  <div className={`overflow-hidden rounded-lg bg-emerald-50 shadow-sm ring-1 ring-emerald-900/10 ${className}`}>
+    <img
+      src={src}
+      alt={alt}
+      className="h-full w-full object-cover"
+      onError={(event) => {
+        event.currentTarget.style.display = 'none';
+        event.currentTarget.parentElement.classList.add('grid', 'place-items-center', 'min-h-48');
+        event.currentTarget.parentElement.innerHTML = `<span class="px-5 text-center text-sm font-semibold text-emerald-900">${alt}</span>`;
+      }}
+    />
+  </div>
+);
+
+const LinkButton = ({ children, href = donationUrl }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-red-700"
+  >
+    {children}
+    <ExternalLink className="h-4 w-4" />
+  </a>
+);
 
 const Events = () => {
-  const fundraisingWays = [
-    {
-      icon: <Heart className="w-8 h-8" />,
-      title: 'Individual Fundraising',
-      description: 'Create your own fundraising page and rally your friends and family to support our cause. Set your goal and track your progress.',
-      color: 'from-pink-500 to-rose-500',
-      features: ['Personal fundraising page', 'Social media sharing tools', 'Progress tracking', 'Email notifications'],
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: 'Team Challenges',
-      description: 'Organize a team event at work, school, or in your community to raise funds together. Compete and collaborate for a cause.',
-      color: 'from-blue-500 to-indigo-500',
-      features: ['Team leaderboards', 'Collaborative goals', 'Group activities', 'Team recognition'],
-    },
-    {
-      icon: <Award className="w-8 h-8" />,
-      title: 'Corporate Sponsorship',
-      description: 'Partner with us for corporate social responsibility and make a lasting impact. Strengthen your brand while supporting the community.',
-      color: 'from-purple-500 to-violet-500',
-      features: ['Brand visibility', 'Tax benefits', 'Employee engagement', 'Impact reports'],
-    },
-    {
-      icon: <TrendingUp className="w-8 h-8" />,
-      title: 'Online Campaigns',
-      description: 'Launch digital fundraising campaigns on social media and reach a wider audience. Use the power of digital platforms.',
-      color: 'from-green-500 to-emerald-500',
-      features: ['Social media integration', 'Viral campaign tools', 'Analytics dashboard', 'Digital marketing support'],
-    },
-  ];
-
-  const impactStats = [
-    { label: 'Total Raised in 2025', value: '£250,000+', icon: <Target className="w-6 h-6" />, color: 'from-blue-500 to-indigo-500' },
-    { label: 'Active Fundraisers', value: '340+', icon: <Users className="w-6 h-6" />, color: 'from-purple-500 to-violet-500' },
-    { label: 'Lives Impacted', value: '1,500+', icon: <Heart className="w-6 h-6" />, color: 'from-pink-500 to-rose-500' },
-    { label: 'Campaigns Launched', value: '85', icon: <TrendingUp className="w-6 h-6" />, color: 'from-green-500 to-emerald-500' },
-  ];
-
-  const successStories = [
-    {
-      name: 'Sarah Johnson',
-      amount: '£5,000',
-      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80',
-      story: 'Organized a charity marathon and exceeded her goal by 150%. Her dedication inspired 50+ runners to participate.',
-      type: 'Individual',
-    },
-    {
-      name: 'TechCorp Solutions',
-      amount: '£25,000',
-      image: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=400&q=80',
-      story: 'Corporate partnership that funded educational programs for 100 underprivileged children over 6 months.',
-      type: 'Corporate',
-    },
-    {
-      name: 'Green Valley School',
-      amount: '£8,500',
-      image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80',
-      story: 'Students organized a bake sale and art auction, bringing the entire community together for a great cause.',
-      type: 'Team',
-    },
-  ];
-
-  const fundraisingTips = [
-    {
-      title: 'Set a Clear Goal',
-      description: 'Define what you want to achieve and communicate it clearly to your supporters.',
-      icon: <Target className="w-6 h-6" />,
-    },
-    {
-      title: 'Tell Your Story',
-      description: 'Share why this cause matters to you. Personal stories create emotional connections.',
-      icon: <Heart className="w-6 h-6" />,
-    },
-    {
-      title: 'Use Social Media',
-      description: 'Leverage Facebook, Instagram, and Twitter to reach a wider audience.',
-      icon: <TrendingUp className="w-6 h-6" />,
-    },
-    {
-      title: 'Show Appreciation',
-      description: 'Thank your donors publicly and privately. Recognition encourages more support.',
-      icon: <Award className="w-6 h-6" />,
-    },
-    {
-      title: 'Update Regularly',
-      description: 'Keep supporters informed about your progress and how funds are being used.',
-      icon: <Calendar className="w-6 h-6" />,
-    },
-    {
-      title: 'Make it Easy',
-      description: 'Provide simple donation options and clear instructions on how to support.',
-      icon: <DollarSign className="w-6 h-6" />,
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 text-white py-20">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Start Fundraising Today</h1>
-            <p className="text-xl text-gray-100 max-w-3xl mx-auto mb-8">
-              Every contribution counts. Whether you're an individual, team, or organization, you can make a real difference in our community.
+    <main className="min-h-screen bg-[#d9f2df] text-slate-800">
+      <section className="bg-slate-950 text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
+          <div className="flex flex-col justify-center">
+            <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-emerald-100">
+              <HeartHandshake className="h-4 w-4" />
+              Fundraising for Jonathan Soar
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
-                Start Your Campaign
-              </button>
-              <Link
-                to="/events"
-                className="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition-all duration-300 flex items-center justify-center"
-              >
-                View Fundraising Events
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
+            <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+              Standing with Jonathan in the fight against Motor Neurone Disease
+            </h1>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">
+              In October 2025, three trustees undertook fundraising activities to support our close friend and honorary
+              treasurer, Jonathan Soar, as he bravely faces Motor Neurone Disease (MND), for which there is no known cure.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <LinkButton>Donate on MuchLoved</LinkButton>
+              <a href="#timeline" className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
+                View the timeline
+              </a>
             </div>
           </div>
+          <div className="grid grid-cols-2 gap-3">
+            <ImageTile src="/fundraising/richard-patterdale.jpg" alt="Richard Theobald at Patterdale" className="col-span-2 aspect-[16/9]" />
+            <ImageTile src="/fundraising/james-archer-bridge.jpg" alt="James Archer during his challenge" className="aspect-square" />
+            <ImageTile src="/fundraising/natalie-layla-finish.jpg" alt="Natalie and Layla at the finish line" className="aspect-square" />
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Impact Stats */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          {impactStats.map((stat, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-all duration-300"
-            >
-              <div className={`flex justify-center mb-3 text-indigo-600`}>
-                {stat.icon}
-              </div>
-              <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
-              <div className="text-sm text-gray-600">{stat.label}</div>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {[
+            ['Trustees taking part', 'James Archer, David Wynne and Richard Theobald'],
+            ['Funds passed to', 'Motor Neurone Disease Association via Jonathan’s MND page'],
+            ['Dedicated giving page', 'jonathansoar.muchloved.com'],
+          ].map(([title, value]) => (
+            <div key={title} className="rounded-lg bg-white/80 p-6 shadow-sm ring-1 ring-emerald-900/10">
+              <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">{title}</p>
+              <p className="mt-3 text-xl font-semibold text-slate-900">{value}</p>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Ways to Fundraise */}
-        <div className="mb-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Choose Your Fundraising Method</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Select the approach that best fits your goals and resources. We provide tools and support for every method.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {fundraisingWays.map((way, index) => (
-              <div
-                key={index}
-                className="bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 rounded-xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 border border-orange-100 group"
-              >
-                <div
-                  className={`w-16 h-16 bg-gradient-to-r ${way.color} rounded-xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
-                >
-                  {way.icon}
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{way.title}</h3>
-                <p className="text-gray-600 mb-6">{way.description}</p>
-                
-                <div className="space-y-2 mb-6">
-                  {way.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center text-gray-700">
-                      <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0" />
-                      <span className="text-sm">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <button className="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 text-white py-3 rounded-lg font-semibold hover:from-indigo-700 hover:via-purple-700 hover:to-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center group">
-                  <span className="relative">Get Started</span>
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-                </button>
-              </div>
-            ))}
-          </div>
+      <section id="timeline" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mb-8 flex items-center gap-3">
+          <CalendarDays className="h-7 w-7 text-emerald-800" />
+          <h2 className="text-3xl font-bold text-slate-950">Fundraising Timeline</h2>
         </div>
 
-        {/* Success Stories */}
-        <div className="mb-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Success Stories</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Real people making real impact. See how our fundraisers have changed lives.
-            </p>
-          </div>
+        <div className="space-y-10">
+          <article className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-emerald-900/10 lg:p-8">
+            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">October 2025 to June 2026</p>
+                <h3 className="mt-2 text-3xl font-bold text-slate-950">Trustee Richard Theobald</h3>
+                <p className="mt-4 text-lg leading-8">
+                  Richard completed a sponsored walk for Jonathan, aiming to walk as far as possible before and after his
+                  87th birthday with the help of his Trionic Walker. The challenge took him through winter weather and
+                  uneven Lake District ground.
+                </p>
+                <blockquote className="mt-5 border-l-4 border-emerald-700 pl-4 text-lg font-medium text-slate-700">
+                  Out in all the finest Lake District weather!
+                </blockquote>
+                <div className="mt-6 flex items-center gap-3 text-sm font-bold text-emerald-900">
+                  <Mountain className="h-5 w-5" />
+                  Final recorded distance: 341.5 miles
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <ImageTile src="/fundraising/richard-lake-district.jpg" alt="Richard on a Lake District path" className="aspect-[4/5]" />
+                <ImageTile src="/fundraising/richard-patterdale.jpg" alt="Richard at Patterdale" className="aspect-[4/5]" />
+                <ImageTile src="/fundraising/richard-road-walk.jpg" alt="Richard walking beside the road" className="aspect-[4/5]" />
+              </div>
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7">
+              {richardProgress.map(([date, miles]) => (
+                <div key={date} className="rounded-md border border-emerald-900/15 bg-emerald-50 p-3 text-center">
+                  <p className="text-sm font-bold text-slate-900">{date}</p>
+                  <p className="mt-1 text-lg text-slate-700">{miles}</p>
+                </div>
+              ))}
+            </div>
+          </article>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {successStories.map((story, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={story.image}
-                    alt={story.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                    {story.amount}
+          <article className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-emerald-900/10 lg:p-8">
+            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+              <ImageTile src="/fundraising/james-archer-bridge.jpg" alt="James Archer during his Lisbon challenge" className="min-h-96" />
+              <div>
+                <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">Challenge completed after six months</p>
+                <h3 className="mt-2 text-3xl font-bold text-slate-950">Trustee James Archer</h3>
+                <p className="mt-4 text-lg leading-8">
+                  James committed to a six month winter challenge, running at least 10km per week and cycling at least
+                  20km per week while based in Lisbon, Portugal. His regular updates helped supporters follow every step
+                  and every kilometre.
+                </p>
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg bg-emerald-50 p-5">
+                    <p className="text-sm font-bold uppercase text-emerald-800">Total run</p>
+                    <p className="mt-1 text-3xl font-bold">229.0km</p>
                   </div>
-                  <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-indigo-600">
-                    {story.type}
+                  <div className="rounded-lg bg-emerald-50 p-5">
+                    <p className="text-sm font-bold uppercase text-emerald-800">Total cycled</p>
+                    <p className="mt-1 text-3xl font-bold">593.4km</p>
                   </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{story.name}</h3>
-                  <p className="text-gray-600 text-sm">{story.story}</p>
-                </div>
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+            <div className="mt-8 overflow-hidden rounded-lg border border-emerald-900/20">
+              <div className="grid grid-cols-3 bg-emerald-900 text-sm font-bold uppercase tracking-wide text-white">
+                <div className="p-3">End of week</div>
+                <div className="p-3 text-center">Run</div>
+                <div className="p-3 text-center">Cycled</div>
+              </div>
+              {jamesProgress.map(([week, run, cycled]) => (
+                <div key={week} className="grid grid-cols-3 border-t border-emerald-900/15 bg-emerald-50/70 text-sm sm:text-base">
+                  <div className="p-3">{week}</div>
+                  <div className="p-3 text-center">{run}</div>
+                  <div className="p-3 text-center">{cycled}</div>
+                </div>
+              ))}
+            </div>
+          </article>
 
-        {/* Fundraising Tips */}
-        <div className="mb-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Fundraising Tips & Best Practices</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Maximize your impact with these proven strategies from successful fundraisers.
+          <article className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-emerald-900/10 lg:p-8">
+            <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">January and February 2026</p>
+            <h3 className="mt-2 text-3xl font-bold text-slate-950">Callooh Callay Group</h3>
+            <div className="mt-6 grid gap-3 md:grid-cols-3">
+              <ImageTile src="/fundraising/callooh-callay-bar.jpg" alt="Callooh Callay bar interior" className="aspect-[4/3]" />
+              <ImageTile src="/fundraising/callooh-callay-donation.jpg" alt="Callooh Callay donation total of 500 pounds" className="aspect-[4/3]" />
+              <ImageTile src="/fundraising/callooh-callay-lounge.jpg" alt="Callooh Callay lounge seating" className="aspect-[4/3]" />
+            </div>
+            <p className="mt-6 text-lg leading-8">
+              Callooh Callay Group teamed up again with Three Spirit non-alcoholic spirit brand to support Motor Neurone
+              Disease research via Theo Trust. We are delighted and thankful to Callooh Callay Group, and in particular
+              Richard Wynne, for raising a fantastic sum for Jonathan Soar and MND. £500 has been passed on to the MND
+              Association via Jonathan’s MND page.
             </p>
-          </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton>Support Jonathan’s page</LinkButton>
+              <a href="https://calloohcallaybar.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-emerald-900/20 px-5 py-3 text-sm font-bold text-emerald-950 hover:bg-emerald-50">
+                Visit Callooh Callay
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {fundraisingTips.map((tip, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-all duration-300 border border-gray-100"
-              >
-                <div className="w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center text-white mb-4">
-                  {tip.icon}
+          <article className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-emerald-900/10 lg:p-8">
+            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+              <ImageTile src="/fundraising/natalie-layla-finish.jpg" alt="Natalie and Layla completed their challenge" className="min-h-96" />
+              <div>
+                <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-bold text-emerald-900">
+                  <CheckCircle2 className="h-4 w-4" />
+                  Fundraiser completed
+                </p>
+                <h3 className="mt-4 text-3xl font-bold text-slate-950">Congratulations Natalie and Layla</h3>
+                <p className="mt-4 text-lg leading-8">
+                  David’s daughter Natalie and granddaughter Layla, based in Sydney, tackled the Central Coast Half
+                  Marathon towards the end of November. Natalie ran the half marathon and Layla, aged 8, ran 5k to help
+                  raise funds for MND.
+                </p>
+                <p className="mt-4 text-lg leading-8">
+                  Natalie and Layla completed the half marathon and 5km challenge, with all money raised forwarded to MND.
+                </p>
+                <div className="mt-6 flex items-center gap-3 text-sm font-bold text-emerald-900">
+                  <Trophy className="h-5 w-5" />
+                  Completed at the Central Coast event
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{tip.title}</h3>
-                <p className="text-gray-600 text-sm">{tip.description}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          </article>
         </div>
+      </section>
 
-        {/* CTA Section */}
-        <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 rounded-2xl shadow-2xl p-12 text-center text-white">
-          <h2 className="text-3xl font-bold mb-4">Ready to Make a Difference?</h2>
-          <p className="text-xl mb-8 text-gray-100 max-w-2xl mx-auto">
-            Join hundreds of fundraisers who have already raised over £250,000 for our cause. Your campaign could be next!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
-              Create Campaign
-            </button>
-            <Link
-              to="/contact"
-              className="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition-all duration-300 flex items-center justify-center"
-            >
-              Get Support
-            </Link>
+      <section className="bg-slate-950 px-4 py-12 text-white sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald-200">
+              <MapPinned className="h-4 w-4" />
+              Every mile, kilometre and donation matters
+            </p>
+            <h2 className="mt-3 text-3xl font-bold">Support Jonathan Soar’s Fightback Fund</h2>
           </div>
+          <LinkButton>Donate now</LinkButton>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

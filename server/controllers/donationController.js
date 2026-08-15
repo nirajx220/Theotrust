@@ -1,8 +1,7 @@
 const Donation = require('../models/Donation');
-const { 
-  createDonationSession, 
-  verifyDonation,
-  getDonationDetails 
+const {
+  createDonationSession,
+  verifyDonation
 } = require('../config/wonderful');
 
 // Create donation session

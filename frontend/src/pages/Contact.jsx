@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Send, Globe } from 'lucide-react';
+import { useState } from 'react';
+import { Send } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -81,8 +81,8 @@ const Contact = () => {
         </svg>
       ),
       title: 'Phone',
-      content: '+44 7976 427791',
-      link: 'tel:+447976427791',
+      content: '+91 7307 760 329',
+      link: 'tel:+917307760329',
       bgColor: 'bg-gradient-to-br from-green-100 to-emerald-100',
       iconColor: 'text-green-600',
     },
@@ -93,8 +93,8 @@ const Contact = () => {
         </svg>
       ),
       title: 'Email',
-      content: 'theotrust1998@gmail.com',
-      link: 'mailto:theotrust1998@gmail.com',
+      content: 'startupthings96@gmail.com',
+      link: 'mailto:startupthings96@gmail.com',
       bgColor: 'bg-gradient-to-br from-purple-100 to-violet-100',
       iconColor: 'text-purple-600',
     },

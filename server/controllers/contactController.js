@@ -1,7 +1,7 @@
 const Contact = require('../models/Contact');
 const { sendContactConfirmation, notifyAdminNewContact } = require('../config/email');
 
-// Submit contact form
+
 exports.submitContact = async (req, res) => {
   try {
     const { name, email, phone, subject, message, inquiryType = 'general' } = req.body;
