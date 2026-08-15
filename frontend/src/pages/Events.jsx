@@ -22,19 +22,57 @@ const richardProgress = [
   ['14/06/26', '341.5m'],
 ];
 
-const jamesProgress = [
-  ['Sun 9th November', '10.4km', '90km'], ['Sun 16th November', '10.8km', '31.3km'],
-  ['Sun 23rd November', '10.1km', '23.7km'], ['Sun 30th November', '10.3km', '21.3km'],
-  ['Sun 4th January 2026', 'injured!', 'injured!'], ['Sun 11th January', '12.7km', '24.8km'],
-  ['Sun 18th January', '10.7km', '21.4km'], ['Sun 25th January', '11.1km', '20.5km'],
-  ['Sun 1st February', '12.2km', '27.3km'], ['Sun 8th February', '10.7km', '21.8km'],
-  ['Sun 15th February', '11.4km', '28.7km'], ['Sun 22nd February', 'poorly :((', 'poorly :(('],
-  ['Sun 1st March', '11.3km', '24.5km'], ['Sun 8th March', '11.8km', '56.14km'],
-  ['Sun 15th March', '12.4km', '21.7km'], ['Sun 22nd March', '10.5km', '28km'],
-  ['Sun 29th March', '11.4km', '27.2km'], ['Sun 5th April', '13.5km', '24.2km'],
-  ['Sun 12th April', '11.1km', '26.4km'], ['Sun 19th April', '10.7km', '23.1km'],
-  ['Sun 26th April', '11.4km', '26.8km'], ['Sun 3rd May', '14.6km', '24.6km'],
+const jamesProgressGroups = [
+  {
+    month: 'November 2025',
+    rows: [
+      ['Sun 9th November', '10.4km', '90km'],
+      ['Sun 16th November', '10.8km', '31.3km'],
+      ['Sun 23rd November', '10.1km', '23.7km'],
+      ['Sun 30th November', '10.3km', '21.3km'],
+    ],
+  },
+  {
+    month: 'January 2026',
+    rows: [
+      ['Sun 4th January 2026', 'injured!', 'injured!'],
+      ['Sun 11th January', '12.7km', '24.8km'],
+      ['Sun 18th January', '10.7km', '21.4km'],
+      ['Sun 25th January', '11.1km', '20.5km'],
+    ],
+  },
+  {
+    month: 'February 2026',
+    rows: [
+      ['Sun 1st February', '12.2km', '27.3km'],
+      ['Sun 8th February', '10.7km', '21.8km'],
+      ['Sun 15th February', '11.4km', '28.7km'],
+      ['Sun 22nd February', 'poorly :((', 'poorly :(('],
+    ],
+  },
+  {
+    month: 'March 2026',
+    rows: [
+      ['Sun 1st March', '11.3km', '24.5km'],
+      ['Sun 8th March', '11.8km', '56.14km'],
+      ['Sun 15th March', '12.4km', '21.7km'],
+      ['Sun 22nd March', '10.5km', '28km'],
+    ],
+  },
+  {
+    month: 'April and May 2026',
+    rows: [
+      ['Sun 29th March', '11.4km', '27.2km'],
+      ['Sun 5th April', '13.5km', '24.2km'],
+      ['Sun 12th April', '11.1km', '26.4km'],
+      ['Sun 19th April', '10.7km', '23.1km'],
+      ['Sun 26th April', '11.4km', '26.8km'],
+      ['Sun 3rd May', '14.6km', '24.6km'],
+    ],
+  },
 ];
+
+const jamesTotals = ['TOTALS', '229.0km', '593.4km'];
 
 const ImageTile = ({ src, alt, className = '' }) => (
   <div className={`overflow-hidden rounded-lg bg-emerald-50 shadow-sm ring-1 ring-emerald-900/10 ${className}`}>
@@ -88,9 +126,9 @@ const Events = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <ImageTile src="/fundraising/richard-patterdale.jpg" alt="Richard Theobald at Patterdale" className="col-span-2 aspect-[16/9]" />
-            <ImageTile src="/fundraising/james-archer-bridge.jpg" alt="James Archer during his challenge" className="aspect-square" />
-            <ImageTile src="/fundraising/natalie-layla-finish.jpg" alt="Natalie and Layla at the finish line" className="aspect-square" />
+            <ImageTile src="/fundraising/WhatsApp-Image-2025-12-08-at-15.45.48-1536x1152.jpeg" alt="Richard Theobald at Patterdale" className="col-span-2 aspect-[16/9]" />
+            <ImageTile src="/fundraising/James-Large-768x1024.jpeg" alt="James Archer during his challenge" className="aspect-square" />
+            <ImageTile src="/fundraising/1763891486420blob-709x1536.jpg" alt="Natalie and Layla at the finish line" className="aspect-square" />
           </div>
         </div>
       </section>
@@ -123,9 +161,17 @@ const Events = () => {
                 <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">October 2025 to June 2026</p>
                 <h3 className="mt-2 text-3xl font-bold text-slate-950">Trustee Richard Theobald</h3>
                 <p className="mt-4 text-lg leading-8">
-                  Richard completed a sponsored walk for Jonathan, aiming to walk as far as possible before and after his
-                  87th birthday with the help of his Trionic Walker. The challenge took him through winter weather and
-                  uneven Lake District ground.
+                  I’m doing a sponsored walk for my close friend and fellow trustee, Jonathan, who is combating Motor
+                  Neurone Disease (MND).
+                </p>
+                <p className="mt-4 text-lg leading-8">
+                  We wish to show Jonathan how much we care for him and at the same time acknowledge the immense
+                  contribution that both he and his wife, Vivien, make to the work of our Trust.
+                </p>
+                <p className="mt-4 text-lg leading-8">
+                  In my sponsored walk, I aim to walk as far as I am able until my 87th birthday during the winter,
+                  averaging about 2 miles a day with the help of my mobility aid, a Trionic Walker. It has pneumatic tyres
+                  that can better deal with uneven ground and inclement weather.
                 </p>
                 <blockquote className="mt-5 border-l-4 border-emerald-700 pl-4 text-lg font-medium text-slate-700">
                   Out in all the finest Lake District weather!
@@ -136,9 +182,9 @@ const Events = () => {
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
-                <ImageTile src="/fundraising/richard-lake-district.jpg" alt="Richard on a Lake District path" className="aspect-[4/5]" />
-                <ImageTile src="/fundraising/richard-patterdale.jpg" alt="Richard at Patterdale" className="aspect-[4/5]" />
-                <ImageTile src="/fundraising/richard-road-walk.jpg" alt="Richard walking beside the road" className="aspect-[4/5]" />
+                <ImageTile src="/fundraising/RT-Photo.jpeg" alt="Richard on a Lake District path" className="aspect-[3/5]" />
+                <ImageTile src="/fundraising/WhatsApp-Image-2025-12-08-at-15.45.48-1536x1152.jpeg" alt="Richard at Patterdale" className="aspect-[3/5]" />
+                <ImageTile src="/fundraising/THEO2-rotated.jpg" alt="Richard walking beside the road" className="aspect-[3/5]" />
               </div>
             </div>
             <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7">
@@ -152,15 +198,19 @@ const Events = () => {
           </article>
 
           <article className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-emerald-900/10 lg:p-8">
-            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-              <ImageTile src="/fundraising/james-archer-bridge.jpg" alt="James Archer during his Lisbon challenge" className="min-h-96" />
-              <div>
+            <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+              <ImageTile src="/fundraising/James-Large-768x1024.jpeg" alt="James Archer during his Lisbon challenge" className="aspect-[4/5] max-h-[560px] lg:max-h-[540px]" />
+              <div className="pt-1">
                 <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">Challenge completed after six months</p>
                 <h3 className="mt-2 text-3xl font-bold text-slate-950">Trustee James Archer</h3>
                 <p className="mt-4 text-lg leading-8">
-                  James committed to a six month winter challenge, running at least 10km per week and cycling at least
-                  20km per week while based in Lisbon, Portugal. His regular updates helped supporters follow every step
-                  and every kilometre.
+                  I’ve decided to commit to a six month challenge to recognise the challenges ahead for Jonathan. I hope
+                  to raise funds for Motor Neurone Disease and Theo Trust on a 75/25 split.
+                </p>
+                <p className="mt-4 text-lg leading-8">
+                  Commencing 5th November 2025 I aim to run a minimum 10km per week and cycle a minimum 20km per week.
+                  Many of you will know I am spending the winter months in Lisbon, Portugal so I have no excuses related
+                  to weather. I’ll be keeping this space updated each week to show my progress.
                 </p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   <div className="rounded-lg bg-emerald-50 p-5">
@@ -174,19 +224,43 @@ const Events = () => {
                 </div>
               </div>
             </div>
-            <div className="mt-8 overflow-hidden rounded-lg border border-emerald-900/20">
-              <div className="grid grid-cols-3 bg-emerald-900 text-sm font-bold uppercase tracking-wide text-white">
-                <div className="p-3">End of week</div>
-                <div className="p-3 text-center">Run</div>
-                <div className="p-3 text-center">Cycled</div>
-              </div>
-              {jamesProgress.map(([week, run, cycled]) => (
-                <div key={week} className="grid grid-cols-3 border-t border-emerald-900/15 bg-emerald-50/70 text-sm sm:text-base">
-                  <div className="p-3">{week}</div>
-                  <div className="p-3 text-center">{run}</div>
-                  <div className="p-3 text-center">{cycled}</div>
+            <div className="mt-8 space-y-5">
+              {jamesProgressGroups.map((group) => (
+                <div key={group.month}>
+                  <h4 className="mb-2 text-lg font-bold text-slate-950">{group.month}</h4>
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[640px] border-collapse bg-[#d9f2df] text-center text-slate-800">
+                      <thead>
+                        <tr>
+                          <th className="border border-slate-700 p-4 text-lg font-bold">End of week</th>
+                          <th className="border border-slate-700 p-4 text-lg font-bold">Run</th>
+                          <th className="border border-slate-700 p-4 text-lg font-bold">Cycled</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {group.rows.map(([week, run, cycled]) => (
+                          <tr key={week}>
+                            <td className="border border-slate-700 p-4 text-lg">{week}</td>
+                            <td className="border border-slate-700 p-4 text-lg">{run}</td>
+                            <td className="border border-slate-700 p-4 text-lg">{cycled}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               ))}
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse bg-[#d9f2df] text-center text-slate-800">
+                  <tbody>
+                    <tr>
+                      {jamesTotals.map((value) => (
+                        <td key={value} className="border border-slate-700 p-4 text-lg font-bold">{value}</td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </article>
 
@@ -194,9 +268,9 @@ const Events = () => {
             <p className="text-sm font-bold uppercase tracking-wider text-emerald-800">January and February 2026</p>
             <h3 className="mt-2 text-3xl font-bold text-slate-950">Callooh Callay Group</h3>
             <div className="mt-6 grid gap-3 md:grid-cols-3">
-              <ImageTile src="/fundraising/callooh-callay-bar.jpg" alt="Callooh Callay bar interior" className="aspect-[4/3]" />
-              <ImageTile src="/fundraising/callooh-callay-donation.jpg" alt="Callooh Callay donation total of 500 pounds" className="aspect-[4/3]" />
-              <ImageTile src="/fundraising/callooh-callay-lounge.jpg" alt="Callooh Callay lounge seating" className="aspect-[4/3]" />
+              <ImageTile src="/fundraising/ShoreditchFrontLounge3-768x512.jpg" alt="Callooh Callay bar interior" className="aspect-[4/3]" />
+              <ImageTile src="/fundraising/Richard-Donation-744x1024.jpg" alt="Callooh Callay donation total of 500 pounds" className="aspect-[4/3]" />
+              <ImageTile src="/fundraising/FrontLounge2-2-768x512.jpg" alt="Callooh Callay lounge seating" className="aspect-[4/3]" />
             </div>
             <p className="mt-6 text-lg leading-8">
               Callooh Callay Group teamed up again with Three Spirit non-alcoholic spirit brand to support Motor Neurone
@@ -215,7 +289,7 @@ const Events = () => {
 
           <article className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-emerald-900/10 lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-              <ImageTile src="/fundraising/natalie-layla-finish.jpg" alt="Natalie and Layla completed their challenge" className="min-h-96" />
+              <ImageTile src="/fundraising/1763891486420blob-709x1536.jpg" alt="Natalie and Layla completed their challenge" className="h-[520px] max-h-[70vh] lg:h-[560px]" />
               <div>
                 <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-bold text-emerald-900">
                   <CheckCircle2 className="h-4 w-4" />
@@ -223,12 +297,13 @@ const Events = () => {
                 </p>
                 <h3 className="mt-4 text-3xl font-bold text-slate-950">Congratulations Natalie and Layla</h3>
                 <p className="mt-4 text-lg leading-8">
-                  David’s daughter Natalie and granddaughter Layla, based in Sydney, tackled the Central Coast Half
-                  Marathon towards the end of November. Natalie ran the half marathon and Layla, aged 8, ran 5k to help
-                  raise funds for MND.
+                  My daughter Natalie and granddaughter Layla, based in Sydney, tackled the Central Coast Half Marathon
+                  towards the end of November. Natalie ran the half marathon, and Layla, aged 8, ran 5k.
                 </p>
                 <p className="mt-4 text-lg leading-8">
-                  Natalie and Layla completed the half marathon and 5km challenge, with all money raised forwarded to MND.
+                  Layla was delighted and excited to be helping to raise funds for MND, and we are delighted to announce
+                  that Natalie and Layla have completed the half marathon and 5km challenge. All monies raised will be
+                  forwarded to MND.
                 </p>
                 <div className="mt-6 flex items-center gap-3 text-sm font-bold text-emerald-900">
                   <Trophy className="h-5 w-5" />
