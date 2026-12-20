@@ -3,6 +3,5 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "env": {
-    "VITE_CHARITY_NAME": "@vite_charity_name"
   }
 }
