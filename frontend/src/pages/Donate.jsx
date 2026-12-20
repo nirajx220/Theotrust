@@ -31,7 +31,7 @@ const Donate = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="bg-blue-600 py-8">
+      <div className="bg-gradient-to-r from-slate-900 to-teal-900 py-8">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="inline-block bg-white rounded-full px-6 py-2">
             <h1 className="text-2xl font-bold text-blue-600" style={{ fontFamily: 'cursive' }}>
@@ -47,7 +47,7 @@ const Donate = () => {
         <div className="grid md:grid-cols-2 gap-12">
           {/* Left Column - Charity Info */}
           <div>
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Theo Trust</h2>
+            <h2 className="text-3xl font-serif font-bold text-slate-900 mb-4">Theo Trust</h2>
             <p className="text-gray-600 mb-6">Charity Registration Number: 1069814</p>
 
             {/* Logo */}
@@ -104,7 +104,7 @@ const Donate = () => {
                     onClick={() => handleAmountSelect(amount)}
                     className={`py-4 px-6 rounded-full text-lg font-semibold transition ${
                       selectedAmount === amount && !customAmount
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-teal-700 text-white'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                     }`}
                   >
@@ -119,14 +119,14 @@ const Donate = () => {
                   Or enter a different amount
                 </label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white text-xl font-semibold bg-blue-600 px-3 py-2 rounded-l">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white text-xl font-semibold bg-teal-700 px-3 py-2 rounded-l">
                     £
                   </span>
                   <input
                     type="text"
                     value={customAmount}
                     onChange={handleCustomAmountChange}
-                    className="w-full pl-16 pr-4 py-3 border-2 border-gray-300 rounded text-xl focus:outline-none focus:border-blue-600"
+                    className="w-full pl-16 pr-4 py-3 border-2 border-gray-300 rounded text-xl focus:outline-none focus:border-teal-700"
                     placeholder="25"
                   />
                 </div>
@@ -136,15 +136,15 @@ const Donate = () => {
               <button
                 onClick={() => setShowCheckout(true)}
                 disabled={!finalAmount || finalAmount < 1}
-                className="w-full bg-blue-600 text-white py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transition disabled:bg-gray-300 disabled:cursor-not-allowed mb-8"
+                className="w-full bg-teal-700 text-white py-4 rounded-full text-lg font-semibold hover:bg-teal-800 transition disabled:bg-gray-300 disabled:cursor-not-allowed mb-8"
               >
                 Continue
               </button>
 
               {/* QR Code Donation Section */}
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-100">
+              <div className="bg-gradient-to-br from-teal-50 to-slate-50 rounded-lg p-6 border border-teal-100">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="bg-blue-600 p-2 rounded-lg">
+                  <div className="bg-teal-700 p-2 rounded-lg">
                     <QrCode className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-semibold text-gray-900">Quick Donation via QR Code</h3>
@@ -168,15 +168,15 @@ const Donate = () => {
                 
                 <div className="space-y-2 text-xs text-gray-600">
                   <div className="flex items-center gap-2">
-                    <span className="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">1</span>
+                    <span className="bg-teal-700 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">1</span>
                     <span>Open your mobile banking or payment app</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">2</span>
+                    <span className="bg-teal-700 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">2</span>
                     <span>Scan the QR code above</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">3</span>
+                    <span className="bg-teal-700 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">3</span>
                     <span>Complete the secure payment</span>
                   </div>
                 </div>

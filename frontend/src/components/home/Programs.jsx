@@ -13,7 +13,7 @@ const Programs = () => {
     {
       title: 'Overseas Children',
       description:
-        'Contributing to long-term schooling in India and scholarships for children in the Philippines facing severe hardship.',
+        'Contributing to long-term schooling in India and financial help and guidance for children in the Philippines facing severe hardship.',
       icon: <BookOpen className="h-6 w-6" />,
     },
     {
@@ -47,7 +47,7 @@ const Programs = () => {
               <p>
                 Theo Trust is run by dedicated volunteers helping troubled youngsters build stable futures through education.
                 The charity first supported children from orphanages in Russia and has helped more than 50 young people
-                complete one-year residential education courses in the UK.
+                join one-year residential education courses in the UK.
               </p>
               <p>
                 When Ukraine was invaded, the focus expanded to support displaced families through the UK Homes for
@@ -104,7 +104,7 @@ const Programs = () => {
                   {item.icon}
                 </div>
                 <h4 className="mb-3 text-xl font-bold text-slate-900">{item.title}</h4>
-                <p className="text-sm leading-relaxed text-slate-600">{item.description}</p>
+                <p className="text-base leading-relaxed text-slate-600">{item.description}</p>
               </article>
             ))}
           </div>

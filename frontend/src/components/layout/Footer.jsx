@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, MapPin, Phone, Mail, Globe } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -34,9 +34,7 @@ const Footer = () => {
           {/* About Section */}
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <div className="p-2 bg-blue-600 rounded-lg">
-                <Heart className="w-6 h-6 text-white" />
-              </div>
+              <img src="/theo-trust-logo.png" alt="" className="w-12 h-12 object-contain" />
               <span className="text-2xl font-bold text-white">TheoTrust</span>
             </div>
             <p className="text-gray-400 mb-4">
@@ -47,7 +45,7 @@ const Footer = () => {
                 href="https://facebook.com/theotrust"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors"
                 aria-label="Facebook"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -58,7 +56,7 @@ const Footer = () => {
                 href="https://twitter.com/theotrust"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-400 transition-colors"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-400 transition-colors"
                 aria-label="Twitter"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -69,7 +67,7 @@ const Footer = () => {
                 href="https://linkedin.com/company/theotrust"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-700 transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -87,7 +85,7 @@ const Footer = () => {
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="hover:text-blue-400 transition-colors"
+                    className="hover:text-teal-400 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -104,7 +102,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="hover:text-blue-400 transition-colors"
+                    className="hover:text-teal-400 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -118,27 +116,27 @@ const Footer = () => {
             <h3 className="text-white font-semibold text-lg mb-4">Contact Us</h3>
             <ul className="space-y-3">
               <li className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">
                   Paradise Farm, Burton Rd., Needwood,<br />
                   Burton on Trent, Staffs. DE13 9PB
                 </span>
               </li>
               <li className="flex items-center space-x-3">
-                <Phone className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href="tel:+917307760329" className="text-sm hover:text-blue-400 transition-colors">
+                <Phone className="w-5 h-5 text-teal-400 flex-shrink-0" />
+                <a href="tel:+917307760329" className="text-sm hover:text-teal-400 transition-colors">
                   +91 7307 760 329
                 </a>
               </li>
               <li className="flex items-center space-x-3">
-                <Mail className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href="mailto:startupthings96@gmail.com" className="text-sm hover:text-blue-400 transition-colors">
+                <Mail className="w-5 h-5 text-teal-400 flex-shrink-0" />
+                <a href="mailto:startupthings96@gmail.com" className="text-sm hover:text-teal-400 transition-colors">
                   startupthings96@gmail.com
                 </a>
               </li>
               <li className="flex items-center space-x-3">
-                <Globe className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                <a href="https://theotrust.org" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-blue-400 transition-colors">
+                <Globe className="w-5 h-5 text-teal-400 flex-shrink-0" />
+                <a href="https://theotrust.org" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-teal-400 transition-colors">
                   www.theotrust.org
                 </a>
               </li>
@@ -152,14 +150,14 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div className="text-sm text-gray-400">
-            © {currentYear} TheoTrust. All rights reserved. Registered Charity No. 1234567
+            © {currentYear} TheoTrust. All rights reserved. Registered Charity No. 1069814
           </div>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             {legalLinks.map((link, index) => (
               <React.Fragment key={link.path}>
                 <Link
                   to={link.path}
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
+                  className="text-gray-400 hover:text-teal-400 transition-colors"
                 >
                   {link.name}
                 </Link>

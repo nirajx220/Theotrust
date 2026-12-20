@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const DonationSection = () => {
   return (
-    <section className="bg-gradient-to-br from-rose-700 via-red-700 to-orange-700 py-16 text-white">
+    <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 py-16 text-white">
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <p className="mb-3 text-xs font-bold tracking-[0.25em] text-amber-200 uppercase">Take action</p>
         <h2
@@ -12,7 +12,7 @@ const DonationSection = () => {
         >
           Help a child move from crisis to classroom
         </h2>
-        <p className="mx-auto mb-8 max-w-3xl text-lg text-rose-100">
+        <p className="mx-auto mb-8 max-w-3xl text-lg text-slate-200">
           Every donation helps TheoTrust continue educational support for children in vulnerable situations,
           both in the UK and overseas communities.
         </p>

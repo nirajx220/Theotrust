@@ -101,7 +101,7 @@ const AboutPage = () => {
                 <h2 className="mb-4 text-2xl font-bold" style={{ fontFamily: 'Merriweather, Georgia, serif' }}>
                   A charity built on continuity
                 </h2>
-                <p className="text-sm leading-relaxed text-slate-100">
+                <p className="text-base leading-relaxed text-slate-100">
                   When circumstances change, Theo Trust keeps supporting the children and communities it has already
                   committed to helping. That long-term approach is at the heart of the charity’s work.
                 </p>
@@ -111,13 +111,13 @@ const AboutPage = () => {
         </div>
       </section>
 
-      <section className="mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto relative z-10 -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-3">
           {highlights.map((item) => (
             <article key={item.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="mb-4 inline-flex rounded-2xl bg-teal-100 p-3 text-teal-700">{item.icon}</div>
               <h3 className="mb-2 text-xl font-bold text-slate-900">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-slate-600">{item.description}</p>
+              <p className="text-base leading-relaxed text-slate-600">{item.description}</p>
             </article>
           ))}
         </div>
@@ -139,7 +139,7 @@ const AboutPage = () => {
             <article key={area.title} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
               <div className="mb-5 inline-flex rounded-2xl bg-slate-100 p-3 text-slate-700">{area.icon}</div>
               <h3 className="mb-4 text-2xl font-bold text-slate-900">{area.title}</h3>
-              <ul className="space-y-3 text-sm leading-relaxed text-slate-600">
+              <ul className="space-y-3 text-base leading-relaxed text-slate-600">
                 {area.points.map((point) => (
                   <li key={point} className="flex gap-3">
                     <span className="mt-2 h-2 w-2 flex-none rounded-full bg-teal-600" />
@@ -154,7 +154,7 @@ const AboutPage = () => {
 
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-center">
             <div>
               <p className="mb-2 text-xs font-bold tracking-[0.25em] text-teal-700 uppercase">How we work</p>
               <h2
@@ -175,7 +175,7 @@ const AboutPage = () => {
                 <div key={item.title} className="rounded-2xl bg-slate-50 p-5 shadow-sm ring-1 ring-slate-200">
                   <div className="mb-3 inline-flex rounded-xl bg-emerald-100 p-3 text-emerald-700">{item.icon}</div>
                   <h3 className="mb-2 text-base font-bold text-slate-900">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-slate-600">{item.text}</p>
+                  <p className="text-base leading-relaxed text-slate-600">{item.text}</p>
                 </div>
               ))}
             </div>

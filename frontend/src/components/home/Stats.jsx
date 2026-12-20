@@ -9,7 +9,7 @@ const Stats = () => {
       icon: <GraduationCap className="h-6 w-6" />,
     },
     {
-      number: '1400+',
+      number: '1400',
       label: 'Rural students reached through Project Mala partner schools in India',
       icon: <School className="h-6 w-6" />,
     },
@@ -45,7 +45,7 @@ const Stats = () => {
               <h3 className="mb-2 text-3xl font-bold text-slate-900">
                 {stat.number}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">{stat.label}</p>
+              <p className="text-base leading-relaxed text-slate-600">{stat.label}</p>
             </div>
           ))}
         </div>

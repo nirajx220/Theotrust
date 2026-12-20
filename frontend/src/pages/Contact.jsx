@@ -71,8 +71,8 @@ const Contact = () => {
       content: 'Paradise Farm, Burton Rd., Needwood',
       content2: 'Burton on Trent, Staffs. DE13 9PB',
       link: 'https://maps.google.com/?q=Paradise+Farm+Burton+Rd+Needwood+Burton+on+Trent+DE13+9PB',
-      bgColor: 'bg-gradient-to-br from-red-100 to-pink-100',
-      iconColor: 'text-red-600',
+      bgColor: 'bg-teal-50',
+      iconColor: 'text-teal-700',
     },
     {
       icon: (
@@ -83,8 +83,8 @@ const Contact = () => {
       title: 'Phone',
       content: '+91 7307 760 329',
       link: 'tel:+917307760329',
-      bgColor: 'bg-gradient-to-br from-green-100 to-emerald-100',
-      iconColor: 'text-green-600',
+      bgColor: 'bg-teal-50',
+      iconColor: 'text-teal-700',
     },
     {
       icon: (
@@ -95,8 +95,8 @@ const Contact = () => {
       title: 'Email',
       content: 'startupthings96@gmail.com',
       link: 'mailto:startupthings96@gmail.com',
-      bgColor: 'bg-gradient-to-br from-purple-100 to-violet-100',
-      iconColor: 'text-purple-600',
+      bgColor: 'bg-teal-50',
+      iconColor: 'text-teal-700',
     },
     {
       icon: (
@@ -107,8 +107,8 @@ const Contact = () => {
       title: 'Website',
       content: 'www.theotrust.org',
       link: 'https://theotrust.org',
-      bgColor: 'bg-gradient-to-br from-blue-100 to-cyan-100',
-      iconColor: 'text-blue-600',
+      bgColor: 'bg-teal-50',
+      iconColor: 'text-teal-700',
     },
   ];
 
@@ -138,7 +138,7 @@ const Contact = () => {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center min-h-[100px]">
             <div className="text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-2">Get In Touch</h1>
+              <h1 className="text-4xl md:text-5xl font-serif font-bold mb-2">Get In Touch</h1>
               <p className="text-base md:text-lg text-gray-100 max-w-3xl mx-auto">
                 We'd love to hear from you. Send us a message and we'll respond as soon as possible.
               </p>
@@ -156,7 +156,7 @@ const Contact = () => {
             
             <div className="space-y-5">
               {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-start space-x-3 p-2 rounded-lg transition-all duration-200 hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 hover:scale-105 group">
+                <div key={index} className="flex items-start space-x-3 p-2 rounded-lg transition-all duration-200 hover:bg-gradient-to-r hover:from-teal-50 hover:to-indigo-50 hover:scale-105 group">
                   <div className={`flex-shrink-0 w-12 h-12 ${info.bgColor} rounded-xl flex items-center justify-center ${info.iconColor} transition-all duration-200 group-hover:scale-110 group-hover:shadow-md`}>
                     {info.icon}
                   </div>
@@ -170,7 +170,7 @@ const Contact = () => {
                       href={info.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-800 text-sm font-medium inline-flex items-center mt-1.5 transition-colors duration-200 hover:underline"
+                      className="text-teal-600 hover:text-teal-800 text-sm font-medium inline-flex items-center mt-1.5 transition-colors duration-200 hover:underline"
                     >
                       Visit →
                     </a>
@@ -211,7 +211,7 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-blue-500"
+                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all duration-200 hover:border-teal-500"
                     placeholder="Name"
                   />
                 </div>
@@ -227,7 +227,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-blue-500"
+                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all duration-200 hover:border-teal-500"
                     placeholder="userId@gmail.com"
                   />
                 </div>
@@ -244,7 +244,7 @@ const Contact = () => {
                     id="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-blue-500"
+                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all duration-200 hover:border-teal-500"
                     placeholder="+44 1234 567890"
                   />
                 </div>
@@ -259,7 +259,7 @@ const Contact = () => {
                     value={formData.inquiryType}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-blue-500"
+                    className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all duration-200 hover:border-teal-500"
                   >
                     {inquiryTypes.map((type) => (
                       <option key={type.value} value={type.value}>
@@ -281,7 +281,7 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 hover:border-blue-500"
+                  className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all duration-200 hover:border-teal-500"
                   placeholder="How can we help you?"
                 />
               </div>
@@ -297,7 +297,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows="3"
-                  className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none transition-all duration-200 hover:border-blue-500"
+                  className="w-full px-3 py-2.5 text-sm border-2 border-gray-400 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none transition-all duration-200 hover:border-teal-500"
                   placeholder="Tell us more about your inquiry..."
                 ></textarea>
               </div>
@@ -305,9 +305,9 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 text-white py-3 rounded-lg text-sm font-semibold hover:from-indigo-700 hover:via-purple-700 hover:to-blue-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 relative overflow-hidden group"
+                className="w-full bg-gradient-to-r from-slate-800 via-slate-800 to-teal-800 text-white py-3 rounded-lg text-sm font-semibold hover:from-indigo-700 hover:via-purple-700 hover:to-teal-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 relative overflow-hidden group"
               >
-                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-400 to-purple-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></span>
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-teal-400 to-slate-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></span>
                 {loading ? (
                   <>
                     <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

@@ -58,7 +58,7 @@ const DonationSuccess = () => {
           <p className="text-gray-700 mb-6">{error}</p>
           <Link
             to="/donate"
-            className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700"
+            className="inline-block bg-teal-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-teal-800"
           >
             Try Again
           </Link>
@@ -77,19 +77,19 @@ const DonationSuccess = () => {
             </svg>
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl font-serif font-bold text-gray-900 mb-4">
             Thank You for Your Generosity!
           </h1>
 
           <p className="text-xl text-gray-600 mb-8">
             Your donation of{' '}
-            <span className="font-bold text-blue-600">
+            <span className="font-bold text-teal-700">
               ${donation?.amount} {donation?.currency}
             </span>{' '}
             has been successfully processed.
           </p>
 
-          <div className="bg-blue-50 rounded-lg p-6 mb-8">
+          <div className="bg-teal-50 rounded-lg p-6 mb-8">
             <h3 className="font-semibold text-gray-900 mb-4">Donation Details</h3>
             <div className="space-y-2 text-left">
               <div className="flex justify-between">
@@ -115,7 +115,7 @@ const DonationSuccess = () => {
           <div className="flex gap-4 justify-center">
             <Link
               to="/"
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+              className="bg-teal-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-teal-800 transition"
             >
               Back to Home
             </Link>
@@ -137,7 +137,7 @@ const DonationSuccess = () => {
               href={`https://twitter.com/intent/tweet?text=I just donated to TheoTrust to help empower children globally!`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-blue-400 text-white p-3 rounded-lg hover:bg-blue-500"
+              className="bg-blue-400 text-white p-3 rounded-lg hover:bg-teal-500"
             >
               Share on Twitter
             </a>
@@ -145,7 +145,7 @@ const DonationSuccess = () => {
               href={`https://www.facebook.com/sharer/sharer.php?u=${window.location.origin}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700"
+              className="bg-teal-700 text-white p-3 rounded-lg hover:bg-teal-800"
             >
               Share on Facebook
             </a>

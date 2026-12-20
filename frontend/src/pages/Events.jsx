@@ -103,15 +103,15 @@ const LinkButton = ({ children, href = donationUrl }) => (
 
 const Events = () => {
   return (
-    <main className="min-h-screen bg-[#d9f2df] text-slate-800">
-      <section className="bg-slate-950 text-white">
+    <main className="min-h-screen bg-teal-50 text-slate-800">
+      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
           <div className="flex flex-col justify-center">
             <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-emerald-100">
               <HeartHandshake className="h-4 w-4" />
               Fundraising for Jonathan Soar
             </p>
-            <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="max-w-3xl text-4xl font-serif font-bold tracking-tight sm:text-5xl">
               Standing with Jonathan in the fight against Motor Neurone Disease
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">
@@ -229,7 +229,7 @@ const Events = () => {
                 <div key={group.month}>
                   <h4 className="mb-2 text-lg font-bold text-slate-950">{group.month}</h4>
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[640px] border-collapse bg-[#d9f2df] text-center text-slate-800">
+                    <table className="w-full min-w-[640px] border-collapse bg-teal-50 text-center text-slate-800">
                       <thead>
                         <tr>
                           <th className="border border-slate-700 p-4 text-lg font-bold">End of week</th>
@@ -251,7 +251,7 @@ const Events = () => {
                 </div>
               ))}
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] border-collapse bg-[#d9f2df] text-center text-slate-800">
+                <table className="w-full min-w-[640px] border-collapse bg-teal-50 text-center text-slate-800">
                   <tbody>
                     <tr>
                       {jamesTotals.map((value) => (
@@ -315,7 +315,7 @@ const Events = () => {
         </div>
       </section>
 
-      <section className="bg-slate-950 px-4 py-12 text-white sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 px-4 py-12 text-white sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald-200">
