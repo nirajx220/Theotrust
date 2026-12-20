@@ -3,7 +3,6 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "env": {
-    "VITE_API_URL": "@vite_api_url",
     "VITE_WONDERFUL_PUBLIC_KEY": "@vite_wonderful_public_key",
     "VITE_CHARITY_NAME": "@vite_charity_name"
   }
